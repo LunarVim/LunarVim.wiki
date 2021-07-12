@@ -5,6 +5,7 @@
 - [Hop](#hop)
 - [Nvim-lastplace](#nvim-lastplace)
 - [Lightspeed](#lightspeed)
+- [Goto-preview](#goto-preview)
 
 ## Usage
 
@@ -179,4 +180,44 @@ Quick and efficient file navigation
             wk.register({ ["z"] = "Light speed", ["Z"] = "Light speed bwd" }, ops)
         end
 }
+```
+
+## [Goto-preview](https://github.com/rmagatti/goto-preview)
+A small Neovim plugin for previewing native LSP's goto definition calls in floating windows.
+
+### Goto-preview declaration and configs
+
+```lua
+-- ~/.config/nvim/lua/lv-goto-preview/init.lua
+
+local M = {}
+
+M.config = function ()
+  require('goto-preview').setup {
+    width = 120; -- Width of the floating window
+    height = 25; -- Height of the floating window
+    default_mappings = false; -- Bind default mappings
+    debug = false; -- Print debug information
+    opacity = nil; -- 0-100 opacity level of the floating window where 100 is fully transparent.
+    post_open_hook = nil -- A function taking two arguments, a buffer and a window to be ran as a hook.
+  }
+end
+
+-- could have just used "default_mappings = true" setup option
+-- but this way we can explicitly see mappings
+vim.cmd("nnoremap gpd <cmd>lua require('goto-preview').goto_preview_definition()<CR>")
+vim.cmd("nnoremap gpi <cmd>lua require('goto-preview').goto_preview_implementation()<CR>")
+vim.cmd("nnoremap gP <cmd>lua require('goto-preview').close_all_win()<CR>")
+
+return M
+```
+
+```lua
+-- ~/.config/nvim/lv-config.lua
+ use {
+      "rmagatti/goto-preview",
+      config = function()
+          require('lv-goto-preview').config()
+      end
+  }
 ```
