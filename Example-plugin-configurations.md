@@ -132,13 +132,12 @@ Allows you to jump anywhere in a document with as few keystrokes as possible.
 local M = {}
 
 M.config = function()
-    require("hop").setup()
-    vim.api.nvim_set_keymap("n", "s", ":HopChar2<cr>", { silent = true })
-    vim.api.nvim_set_keymap("n", "S", ":HopWord<cr>", { silent = true })
-    end
+	require("hop").setup()
+	vim.api.nvim_set_keymap("n", "s", ":HopChar2<cr>", { silent = true })
+	vim.api.nvim_set_keymap("n", "S", ":HopWord<cr>", { silent = true })
+end
 
-    return M
-
+return M
 ```
 
 ## [Nvim-lastplace](https://github.com/ethanholz/nvim-lastplace)
