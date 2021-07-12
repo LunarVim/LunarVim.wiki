@@ -6,6 +6,7 @@
 - [Nvim-lastplace](#nvim-lastplace)
 - [Lightspeed](#lightspeed)
 - [Goto-preview](#goto-preview)
+- [Persistence](#persistence)
 
 ## Usage
 
@@ -24,15 +25,13 @@ O.user_plugins = {{"folke/tokyonight.nvim"}}
 
 ```lua
 -- ~/.config/nvim/lv-config.lua
-
 { 
     "Pocco81/TrueZen.nvim",
     cmd = {"TZAtaraxis","TZMinimalist", "TZFocus"},
     config = function()
         require("lv-zen").config()  -- ~/.config/nvim/lua/lv-zen/init.lua
-        end
+    end
 }
-
 ```
 
 ### TrueZen configuration
@@ -214,10 +213,42 @@ return M
 
 ```lua
 -- ~/.config/nvim/lv-config.lua
- use {
-      "rmagatti/goto-preview",
-      config = function()
-          require('lv-goto-preview').config()
-      end
-  }
+{
+  "rmagatti/goto-preview",
+  config = function()
+    require('lv-goto-preview').config()
+  end
+}
+```
+
+## [Persistence](https://github.com/folke/persistence.nvim)
+Persistence is a simple lua plugin for automated session management.
+
+### Persistence.nvim declaration and configs
+
+```lua
+-- ~/.config/nvim/lv-config.lua
+O.user_plugins = {
+  {
+    "folke/persistence.nvim",
+    event = "VimEnter",
+    module = "persistence",
+    config = function()
+      require("persistence").setup {
+        dir = vim.fn.expand(vim.fn.stdpath "config" .. "/session/"),
+        options = { "buffers", "curdir", "tabpages", "winsize" },
+      }
+    end,
+  },
+}
+
+O.user_which_key = {
+  Q = {
+    name = "+Quit",
+    s = { "<cmd>lua require('persistence').load()<cr>", "Restore for current dir" },
+    l = { "<cmd>lua require('persistence').load(last=true)<cr>", "Restore last session" },
+    d = { "<cmd>lua require('persistence').stop()<cr>", "Quit without saving session" },
+  },
+}
+```
 ```
