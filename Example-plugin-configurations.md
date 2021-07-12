@@ -115,15 +115,13 @@ Allows you to jump anywhere in a document with as few keystrokes as possible.
 
 ```lua
 -- ~/.config/nvim/lv-config.lua
-
 {
     "phaazon/hop.nvim",
     event = "BufRead",
     config = function()
-        require("lv-hop").config()
-        end
+            require("lv-hop").config()
+    end,
 }
-
 ```
 
 ### Hop configuration
