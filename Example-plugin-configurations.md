@@ -109,7 +109,7 @@ return M
 
 ## [Hop](https://github.com/phaazon/hop.nvim)
 
-Allows you to jump anywhere in a document with as few keystrokes as possible.
+Allows you to jump anywhere in the window with as few keystrokes as possible.
 
 ### Hop Packer declaration
 
@@ -164,17 +164,16 @@ Intelligently reopen files at your last edit position.
 ```
 
 ## [Lightspeed](https://github.com/ggandor/lightspeed.nvim)
-Quick and efficient file navigation
+Quick and efficient on-screen navigation
 
 ### Lightspeed declaration and configs
 
 ```lua
 {
     "ggandor/lightspeed.nvim",
-        config = function()
-            local ops = { mode = "o" },
-            wk.register({ ["z"] = "Light speed", ["Z"] = "Light speed bwd" }, ops)
-        end
+    config = function()
+        require'lightspeed'.setup()
+    end
 }
 ```
 
