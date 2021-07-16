@@ -171,9 +171,7 @@ Quick and efficient on-screen navigation
 ```lua
 {
     "ggandor/lightspeed.nvim",
-    config = function()
-        require'lightspeed'.setup()
-    end
+    event = "BufRead",
 }
 ```
 
