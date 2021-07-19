@@ -27,7 +27,7 @@ Download and compile Neovim
 
 ``` bash
 cd $(mktemp -d)
-git clone https://github.com/neovim/neovim --depth 1
+git clone https://github.com/neovim/neovim
 cd neovim
 sudo make CMAKE_BUILD_TYPE=Release install
 cd ..
