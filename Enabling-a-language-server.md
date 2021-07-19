@@ -13,6 +13,22 @@ In order for Java LSP to work, edit `~/.local/share/nvim/lspinstall/java/jdtls.s
 Most common languages should be supported out of the box, if yours is
 not I would welcome a PR
 
+### Julia support
+
+Julia support has been added to LunarVim but the LspInstall project does not yet have an installer for it.  You cannot ':LspInstall julia'
+
+To install the Julia language server:
+* Open the julia REPL
+```
+julia
+```
+* Execute the following code:
+
+```
+using Pkg;
+Pkg.instantiate()
+```
+
 ## LSP errors
 
 LunarVim lists the attached lsp server in the bottom status bar. If it
