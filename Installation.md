@@ -95,10 +95,15 @@ Install ueberzug, neovim-remote, and pynvim with pip3
 pip3 install ueberzug neovim neovim-remote pynvim --user
 ```
 
-Clone LunarVim and Packer
+Clone Packer
 
 ```bash
 git clone https://github.com/wbthomason/packer.nvim ~/.local/share/nvim/site/pack/packer/start/packer.nvim
+```
+
+Clone LunarVim
+```bash
+#Master Branch
 git clone https://github.com/ChristianChiarulli/lunarvim.git ~/.config/nvim
 ```
 
