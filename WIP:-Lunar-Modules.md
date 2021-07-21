@@ -1,12 +1,12 @@
 ## Octo
-```
+```lua
 {
   "pwntester/octo.nvim",
     event = "BufRead",
 }
 ```
 ## Gitlinker
-```
+```lua
 {
   "ruifm/gitlinker.nvim",
     event = "BufRead",
@@ -30,7 +30,7 @@
 ```
 
 ## Hop
-```
+```lua
 {
   "phaazon/hop.nvim",
     event = "BufRead",
@@ -43,7 +43,7 @@
 ```
 
 ## Better Todo Comments
-```
+```lua
 {
   "folke/todo-comments.nvim",
     event = "BufRead",
@@ -51,7 +51,7 @@
 ```
 
 ## Easily Create Gists
-```
+```lua
 {
   "mattn/vim-gist",
     event = "BufRead",
@@ -60,7 +60,7 @@
 }
 ```
 ## Git Blame
-```
+```lua
 {
   "f-person/git-blame.nvim",
     event = "BufRead",
@@ -69,7 +69,7 @@ vim.cmd "highlight default link gitblame SpecialComment"
 vim.g.gitblame_enabled = 0
 ```
 ## LSP Colors
-```
+```lua
 {
   "folke/lsp-colors.nvim",
     event = "BufRead",
@@ -77,7 +77,7 @@ vim.g.gitblame_enabled = 0
 ```
 
 ## Ranger
-```
+```lua
 {
   "kevinhwang91/rnvimr",
     cmd = "Rnvimr",
@@ -93,7 +93,7 @@ vim.g.rnvimr_bw_enable = 1
 vim.api.nvim_set_keymap("n", "-", ":RnvimrToggle<CR>", { noremap = true, silent = true })
 ```
 ## Dial :Enhanced increment/decrement
-```
+```lua
 {
   "monaqa/dial.nvim",
     event = "BufRead",
@@ -134,7 +134,7 @@ return M
 ```
 
 ## matchup
-```
+```lua
 {
   "andymass/vim-matchup",
     event = "CursorMoved",
@@ -153,7 +153,7 @@ M.config = function()
   ```
 
 ## numb
-  ```
+```lua
 {
   "nacro90/numb.nvim",
     event = "BufRead",
@@ -166,7 +166,7 @@ M.config = function()
 }
 ```
 ## Better quickfix
-```
+```lua
 {
   "kevinhwang91/nvim-bqf",
     event = "QuickFixCmdPre",
@@ -174,7 +174,7 @@ M.config = function()
 ```
 
 ## Search & Replace
-```
+```lua
 {
   "windwp/nvim-spectre",
     event = "BufRead",
@@ -185,7 +185,7 @@ M.config = function()
 ```
 
 ## lsp root with this nvim-tree will follow you
-```
+```lua
 {
   "ahmedkhalf/lsp-rooter.nvim",
     event = "BufRead",
@@ -196,7 +196,7 @@ M.config = function()
 ```
 
 ## Markdown preview
-```
+```lua
 {
   "iamcco/markdown-preview.nvim",
     run = "cd app && npm install",
@@ -205,7 +205,7 @@ M.config = function()
 ```
 
 ## HTML preview
-```
+```lua
 {
   "turbio/bracey.vim",
     cmd = {"Bracey", "BracyStop", "BraceyReload", "BraceyEval"},
@@ -213,14 +213,14 @@ M.config = function()
 }
 ```
 ## Code: Interactive scratchpad
-```
+```lua
 {
   "metakirby5/codi.vim",
     cmd = "Codi",
 }
 ```
 ## Snap
-```
+```lua
 {
   "camspiers/snap",
     rocks = "fzy",
@@ -243,18 +243,20 @@ M.config = function()
   end
 
   return M
-  ```
+```
 
 ## Tabnine
-  ```
+```lua
 {
   "tzachar/compe-tabnine",
-    run = "./install.sh",
+  run = "./install.sh",
+  requires = "hrsh7th/nvim-compe",
+  event = "InsertEnter",
 }
 ```
 
 ## Colorizer
-```
+```lua
 {
   "norcalli/nvim-colorizer.lua",
     config = function()
@@ -273,7 +275,7 @@ M.config = function()
 
 
 ## Symbol Outline
-  ```
+```lua
 {
   "simrat39/symbols-outline.nvim",
   cmd = "SymbolsOutline",
@@ -281,7 +283,7 @@ M.config = function()
 ```
 
 ## Trouble
-```
+```lua
 {
   "folke/trouble.nvim",
   cmd = "TroubleToggle",
@@ -300,42 +302,42 @@ mappings["D"] = {
 end
 ```
 ## Sane gx for netrw_gx bug
-```
+```lua
 {
   "felipec/vim-sanegx",
   event = "BufRead",
 }
 ```
 ## Colorschemes
-```
+```lua
 { "christianchiarulli/nvcode-color-schemes.vim", opt = true }
 ```
 
 ## Treesitter playground
-```
+```lua
 {
   "nvim-treesitter/playground",
-    event = "BufRead",
+  event = "BufRead",
 }
 ```
 
 ## Rainbow parentheses
-```
+```lua
 {
   "p00f/nvim-ts-rainbow",
 }
 ```
 
 ## Autotags <div>|</div>
-```
+```lua
 {
   "windwp/nvim-ts-autotag",
     event = "InsertEnter",
 },
-  ```
+```
 
 ## Use fzy for telescope
-  ```
+```lua
 {
   "nvim-telescope/telescope-fzy-native.nvim",
   run = "make",
@@ -344,7 +346,7 @@ end
 ```
 
 ## comments in context
-```
+```lua
 {
   "JoosepAlviste/nvim-ts-context-commentstring",
   event = "BufRead",
@@ -352,15 +354,15 @@ end
   ```
 
 ## Diffview
-  ```
+```lua
 {
   "sindrets/diffview.nvim",
   event = "BufRead",
 },
-  ```
+```
 
 ## Use project for telescope
-  ```
+```lua
 {
   "nvim-telescope/telescope-project.nvim",
   event = "BufWinEnter",
@@ -368,10 +370,10 @@ end
     vim.cmd [[packadd telescope.nvim]]
     end,
 },
-  ```
+```
 
 ## Lush Create Color Schemes
-  ```
+```lua
 {
   "rktjmp/lush.nvim",
 }
@@ -379,7 +381,7 @@ end
 
 ## Cursorword
 
-```
+```lua
 {
   "itchyny/vim-cursorword",
   event = {"BufEnter", "BufNewFile"},
@@ -393,30 +395,28 @@ end
     vim.api.nvim_command("augroup END")
     end
 },
-  ```
+```
 
 ## Vim-surround
 
-  ```
-
+```lua
 {
   "tpope/vim-surround",
   keys = {"c", "d", "y"}
 },
-  ```
+```
 
 ## Vim-repeat
 
-  ```
+```lua
 {
   "tpope/vim-repeat",
   keys = {"."}
 },
-
-  ```
+```
 
 ## Lsp signature
-  ```
+```lua
 {
   "ray-x/lsp_signature.nvim",
   event = {"InsertEnter"},
@@ -424,11 +424,10 @@ end
     require "lsp_signature".setup()
     end
 },
-
-  ```
+```
 
 ## Vim fugitive
-  ```
+```lua
 {
   "tpope/vim-fugitive",
   cmd = {
@@ -448,11 +447,10 @@ end
   },
   ft = {"fugitive"}
 },
-
-  ```
+```
 
 ## Vim rails
-  ```
+```lua
 {
   "tpope/vim-rails",
   cmd = {
@@ -474,30 +472,28 @@ end
     "Extract"
   }
 },
-
-  ```
+```
 
 ## Vim Bundler
-  ```
+```lua
 {
   "tpope/vim-bundler",
   cmd = {"Bundler", "Bopen", "Bsplit", "Btabedit"}
 },
-  ```
+```
 
 ## Glow
-  ```
+```lua
   -- yay -S glow
 {
   "npxbr/glow.nvim",
   ft = {"markdown"}
   -- run = "yay -S glow"
 },
-
-  ```
+```
 
 ## Markdown preview
-  ```lua
+```lua
 {
   "iamcco/markdown-preview.nvim",
   ft = "markdown",
@@ -506,32 +502,31 @@ end
     vim.g.mkdp_auto_start = 1
     end
 },
-
-  ```
+```
 
 ## vim-matchup
 
-  ```lua
-  use {"andymass/vim-matchup", event = "CursorMoved"}
-
-  ```
+```lua
+{
+  "andymass/vim-matchup",
+  event = "CursorMoved"
+}
+```
 
 ## Autosave
-
-  ```
-  use {
-    "Pocco81/AutoSave.nvim",
-      config = function()
-        require("plugins.zenmode").autoSave()
-        end,
-  }
-
+```lua
+{
+  "Pocco81/AutoSave.nvim",
+  config = function()
+    require("plugins.zenmode").autoSave()
+  end,
+}
 ```
 
 ## Smooth scrolling
 
-```
-use {
+```lua
+{
   "karb94/neoscroll.nvim",
     event = "WinScrolled",
     config = function()
@@ -555,7 +550,7 @@ use {
 
 ## Indent blankline
 
-```
+```lua
 {
   "lukas-reineke/indent-blankline.nvim",
     event = "BufRead",
@@ -573,8 +568,9 @@ use {
 
 ## Minimap
 
-```
-{ 'wfxr/minimap.vim',
+```lua
+{
+  'wfxr/minimap.vim',
   run = "cargo install --locked code-minimap",
   -- cmd = {"Minimap", "MinimapClose", "MinimapToggle", "MinimapRefresh", "MinimapUpdateHighlight"},
   config = function ()
@@ -588,7 +584,7 @@ use {
 
 ## LazyGit
 
-```
+```lua
 {
   'kdheepak/lazygit.nvim',
   cmd = {"LazyGit"},
