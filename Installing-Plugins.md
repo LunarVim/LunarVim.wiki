@@ -1,8 +1,9 @@
-## Built-in plugins
+## Core plugins
 LunarVim comes bundled with a small set of default plugins.  To enable a plugin, add an entry for it in your personal configuration file.
 ```lua
--- ~/.config/nvim/lv-config.lua
-O.plugin.dashboard.active = true
+-- Master branch  ~/.config/nvim/lv-config.lua
+-- Rolling branch ~/.config/lvim/lv-config.lua
+O.plugin.galaxyline.active = true
 ```
 
 The following is a list of available plugins.  Some plugins may require you to set your own keybindings.  Check the GitHub project page for each plugin to learn exactly what configuration options are available.  The built-in plugins are defined in `~/.config/nvim/lua/default-config.lua`
