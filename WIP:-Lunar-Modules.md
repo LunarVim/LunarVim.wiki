@@ -1,4 +1,3 @@
-
 ## Octo
 ```
   {
@@ -170,7 +169,7 @@ return M
 ```
   {
     "kevinhwang91/nvim-bqf",
-    event = "BufRead",
+    event = "QuickFixCmdPre",
   }
 ```
 
@@ -209,7 +208,7 @@ return M
 ```
   {
     "turbio/bracey.vim",
-    event = "BufRead",
+        cmd = {"Bracey", "BracyStop", "BraceyReload", "BraceyEval"},
     run = "npm install --prefix server",
   }
 ```
@@ -340,7 +339,6 @@ return M
 {
   "nvim-telescope/telescope-fzy-native.nvim",
   event = "BufRead",
-  disable = not O.plugin.telescope_fzy.active,
 }
 ```
 
@@ -376,4 +374,136 @@ return M
 {
   "rktjmp/lush.nvim",
 }
+```
+
+## Cursorword
+
+```
+{
+  "itchyny/vim-cursorword",
+  event = {"BufEnter", "BufNewFile"},
+  config = function()
+    vim.api.nvim_command("augroup user_plugin_cursorword")
+    vim.api.nvim_command("autocmd!")
+    vim.api.nvim_command("autocmd FileType NvimTree,lspsagafinder,dashboard,vista let b:cursorword = 0")
+    vim.api.nvim_command("autocmd WinEnter * if &diff || &pvw | let b:cursorword = 0 | endif")
+    vim.api.nvim_command("autocmd InsertEnter * let b:cursorword = 0")
+    vim.api.nvim_command("autocmd InsertLeave * let b:cursorword = 1")
+    vim.api.nvim_command("augroup END")
+    end
+},
+```
+
+## Vim-surround
+
+```
+
+{
+  "tpope/vim-surround",
+  keys = {"c", "d", "y"}
+},
+```
+
+## Vim-repeat
+
+```
+    {
+        "tpope/vim-repeat",
+        keys = {"."}
+    },
+
+```
+
+## Lsp signature
+```
+    {
+        "ray-x/lsp_signature.nvim",
+        event = {"InsertEnter"},
+        config = function()
+            require "lsp_signature".setup()
+        end
+    },
+
+```
+
+## Vim fugitive
+```
+    {
+        "tpope/vim-fugitive",
+        cmd = {
+            "G",
+            "Git",
+            "Gdiffsplit",
+            "Gread",
+            "Gwrite",
+            "Ggrep",
+            "GMove",
+            "GDelete",
+            "GBrowse",
+            "GRemove",
+            "GRename",
+            "Glgrep",
+            "Gedit"
+        },
+        ft = {"fugitive"}
+    },
+
+```
+
+## Vim rails
+```
+    {
+        "tpope/vim-rails",
+        cmd = {
+            "Eview",
+            "Econtroller",
+            "Emodel",
+            "Smodel",
+            "Sview",
+            "Scontroller",
+            "Vmodel",
+            "Vview",
+            "Vcontroller",
+            "Tmodel",
+            "Tview",
+            "Tcontroller",
+            "Rails",
+            "Generate",
+            "Runner",
+            "Extract"
+        }
+    },
+
+```
+
+## Vim Bundler
+```
+    {
+        "tpope/vim-bundler",
+        cmd = {"Bundler", "Bopen", "Bsplit", "Btabedit"}
+    },
+```
+
+## Glow
+```
+    -- yay -S glow
+    {
+        "npxbr/glow.nvim",
+        ft = {"markdown"}
+        -- run = "yay -S glow"
+    },
+
+```
+
+## Markdown preview
+```
+    {
+        "iamcco/markdown-preview.nvim",
+        ft = "markdown",
+        run = ":call mkdp#util#install()",
+        config = function()
+            vim.g.mkdp_auto_start = 1
+        end
+    },
+
 ```
