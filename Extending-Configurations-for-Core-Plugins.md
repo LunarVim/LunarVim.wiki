@@ -11,7 +11,7 @@ O.plugin.autopairs.on_config_done = function(module)
 end
 ```
 
-To complete our example.  This is what our endwise rule might look like.  It adds an `end` any time the trigger is typed `def`.  
+To complete our example.  This is what our endwise rule might look like.  When the trigger is typed `def`, autopairs will add a corresponding `end`.  
 
 ```lua
 O.plugin.autopairs.on_config_done = function(module)
