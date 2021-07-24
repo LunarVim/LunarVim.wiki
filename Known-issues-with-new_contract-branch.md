@@ -1,4 +1,4 @@
-# The colorscheme is being sourced twice.
+## The colorscheme is being sourced twice.
 
 Preventing double sourcing of the colorscheme saves 6-7ms.  This assumes an original start time of 140ms (machine dependent)
 
@@ -11,7 +11,7 @@ vim.cmd "syntax on"
 -- vim.g.colors_name = lvim.colorscheme -- Colorscheme must get called after plugins are loaded or it will break new installs.
 ```
 
-# I'm having trouble getting the core plugin callbacks to work
+## I'm having trouble getting the core plugin callbacks to work
 
 Callbacks take the general form of 
 
@@ -49,9 +49,9 @@ end
 }                                  
 ```
 
-#  Changing values in lv-config.lua now requires that neovim be restarted.  Is this expected behavior?
+##  Changing values in lv-config.lua now requires that neovim be restarted.  Is this expected behavior?
 
-# `lua/lsp/null-ls.lua` is throwing errors when a formatter is not defined and needs a nil check
+## `lua/lsp/null-ls.lua` is throwing errors when a formatter is not defined and needs a nil check
 
 ```
 -- line 52
@@ -60,7 +60,7 @@ if lvim.lang[filetype].formatter ~= nil and lvim.lang[filetype].formatter.exe ~=
 end
 ```
 
-# I have no idea what changed but Autopairs can now be lazy loaded.  
+## I have no idea what changed but Autopairs can now be lazy loaded.  
 
 Lazy-loading autopairs saves 5-6ms 
 
@@ -81,7 +81,7 @@ Lazy-loading autopairs saves 5-6ms
 
 Compe still needs to auto-start but it only takes 0.3ms to start up so there's not much time to saving there anyway.
 
-# These plugins will need to be installed by the installer script
+## These plugins will need to be installed by the installer script
 
 Nlsp-settings
 
