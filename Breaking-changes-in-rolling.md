@@ -16,7 +16,7 @@
 | O.user_which_key | lvim.builtin.which_key |
 | O.user_autocommands | lvim.autocommands |
 | O.lang | lvim.lang |
-| (no option) | lvim.lsp.override |
+| (Did not previously exist) | lvim.lsp.override |
 | O.default_options.\<option\>  | (removed)  Now set options with the form `vim.cmd("set relativenumber")`|  
 | O.default_options.on_attach_callback | lvim.lsp.on_attach_callback |
 | O.disabled_built_ins | (removed) |
