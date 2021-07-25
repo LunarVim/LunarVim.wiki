@@ -21,6 +21,7 @@
 | O.default_options.on_attach_callback | lvim.lsp.on_attach_callback |
 | O.disabled_built_ins | (removed) |
 | O.formatters.filetype | lvim.lang.c.formatter.exe |
+| O.completion.autocomplete | lvim.builtin.compe.autocomplete|
 
 
 ## Listing available settings
