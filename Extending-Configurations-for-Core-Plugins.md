@@ -13,6 +13,36 @@ end
 
 To complete our example.  This is what our endwise rule might look like.  When the trigger is typed `def`, autopairs will add a corresponding `end`.  
 
+
+## Configuring debug adapters
+Here is a sample configuration for setting up a debugger for cpp
+
+``` lua
+    lvim.builtin.dap.on_config_done = function()
+    local dap = require("dap")
+
+    dap.adapters.lldb = {
+      type = 'executable',
+      command = '/usr/bin/lldb-vscode',
+      name = "lldb"
+    }
+
+    dap.configurations.cpp = {
+        {
+            name = "Launch",
+            type = "lldb",
+            request = "launch",
+            program = "${workspaceFolder}/build/custom_ecs",
+            cwd = "${workspaceFolder}/build",
+            stopOnEntry = false,
+            args = {},
+            runInTerminal = false,
+        },
+    }
+    dap.configurations.c = dap.configurations.cpp
+    dap.configurations.rust = dap.configurations.cpp
+end
+```
 ```lua
 O.plugin.autopairs.on_config_done = function(module)
   local endwise = require('nvim-autopairs.ts-rule').endwise
