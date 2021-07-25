@@ -21,3 +21,13 @@
 | O.default_options.on_attach_callback | lvim.lsp.on_attach_callback |
 | O.disabled_built_ins | (removed) |
 | O.formatters.filetype | lvim.lang.c.formatter.exe |
+
+
+## Listing available settings
+In case you want to see all the settings inside LunarVim, run the following:
+
+```bash
+cd /tmp
+lvim --headless +'lua require("lv-utils").generate_settings()' +qa && sort -o lv-settings.lua{,}
+```
+and then inspect `/tmp/lv-settings.lua` file
