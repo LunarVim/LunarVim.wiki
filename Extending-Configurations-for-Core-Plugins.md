@@ -21,6 +21,7 @@ lvim.builtin.autopairs.on_config_done = function(module)
     })
 end
 ```
+The `module` variable contains the result of `require("nvim-autopairs")`
 
 ## Configuring debug adapters
 Here is a sample configuration for setting up a debugger for cpp
@@ -50,4 +51,4 @@ end
 ```
 
 
-The `module` variable contains the result of `require("nvim-autopairs")`
+
