@@ -26,9 +26,7 @@ end
 Here is a sample configuration for setting up a debugger for cpp
 
 ``` lua
-lvim.builtin.dap.on_config_done = function()
-    local dap = require("dap")
-
+lvim.builtin.dap.on_config_done = function(dap)
     dap.adapters.lldb = {
       type = 'executable',
       command = '/usr/bin/lldb-vscode',
@@ -40,7 +38,7 @@ lvim.builtin.dap.on_config_done = function()
             name = "Launch",
             type = "lldb",
             request = "launch",
-            program = "${workspaceFolder}/build/custom_ecs",
+            program = "${workspaceFolder}/build/binary_name",
             cwd = "${workspaceFolder}/build",
             stopOnEntry = false,
             args = {},
