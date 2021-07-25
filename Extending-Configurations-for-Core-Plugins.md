@@ -50,5 +50,25 @@ lvim.builtin.dap.on_config_done = function(dap)
 end
 ```
 
+## Modifying Galaxyline
 
+If you don't want to see all the elements of the galaxyline, you can remove portions like so:
 
+```
+lvim.builtin.galaxyline.on_config_done = function(gl)
+-- print(vim.inspect(gl))
+
+local palette_status_ok, colors = pcall(require, lvim.colorscheme .. ".palette")
+if not palette_status_ok then
+  colors = lvim.builtin.galaxyline.colors
+end
+local condition = require "galaxyline.condition"
+local gls = gl.section
+
+-- remove the sections you don't want.  The remove function takes an index.  Leaving off the index will remove the last item from the table.
+table.remove(gls.right )
+table.remove(gls.right, 1 )
+table.remove(gls.right,2 )
+
+end
+```
