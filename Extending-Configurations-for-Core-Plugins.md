@@ -6,14 +6,14 @@ LunarVim provides a way to extend the default configurations by adding the follo
 
 ```lua
 
-O.plugin.autopairs.on_config_done = function(module)
+lvim.builtin.autopairs.on_config_done = function(module)
    --  YOUR_VALID_CONFIG_HERE
 end
 ```
 
 To complete our example.  This is what our endwise rule might look like.  When the trigger is typed `def`, autopairs will add a corresponding `end`.  
 ```lua
-O.plugin.autopairs.on_config_done = function(module)
+lvim.builtin.autopairs.on_config_done = function(module)
   local endwise = require('nvim-autopairs.ts-rule').endwise
   module.add_rules(
     {
