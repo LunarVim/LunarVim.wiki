@@ -10,3 +10,6 @@
 | O.user_autocommands | lvim.autocommands |
 | O.lang | lvim.lang |
 | (no option) | lvim.lsp.override |
+| O.default_options.on_attach_callback | lvim.lsp.on_attach_callback |
+| O.disabled_built_ins | (removed) |
+| O.formatters.filetype | lvim.lang.c.formatter.exe |
