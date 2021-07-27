@@ -82,7 +82,7 @@ python3 get-pip.py
 rm get-pip.py
 ```
 
-To globally install packages without the need for sudo
+Install tree-sitter.  To globally install packages without the need for sudo
 follow [this guide](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally)
 
 ```bash
