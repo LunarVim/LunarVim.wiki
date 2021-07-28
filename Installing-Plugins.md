@@ -2,8 +2,10 @@
 LunarVim comes bundled with a small set of default plugins.  To enable a plugin, add an entry for it in your personal configuration file.
 ```lua
 -- Master branch  ~/.config/nvim/lv-config.lua
--- Rolling branch ~/.config/lvim/lv-config.lua
 O.plugin.galaxyline.active = true
+
+-- Master branch  ~/.config/nvim/lv-config.lua
+lvim.builtin.galaxyline.active = true
 ```
 
 To learn how to extend the configuration of these core plugins go [here](https://github.com/ChristianChiarulli/LunarVim/wiki/Extending-Configurations-for-Core-Plugins)
