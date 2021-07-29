@@ -1,3 +1,6 @@
+# Notice
+Much of the documentation here is outdated and will be purged soon.  Updated documentation [resides here](https://www.lunarvim.org)
+
 # Table of contents
 
 - [What’s included?](https://github.com/ChristianChiarulli/LunarVim/wiki/What's-Included%3F)
