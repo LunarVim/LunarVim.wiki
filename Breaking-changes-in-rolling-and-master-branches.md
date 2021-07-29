@@ -25,9 +25,9 @@
 
 
 ## Listing available settings
-In case you want to see all the settings inside LunarVim, run the following:
+In case you want to see all the settings inside LunarVim, run the following command from `~/.local/share/lunarvim/lvim`:
 
 ```bash
-lvim --headless +'lua require("lv-utils").generate_settings()' +qa && sort -o lv-settings.lua{,}
+lvim --headless +'lua require("utils").generate_settings()' +qa && sort -o lv-settings.lua{,}
 ```
 and then inspect `lv-settings.lua` file
