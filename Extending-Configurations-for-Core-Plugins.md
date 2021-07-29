@@ -12,22 +12,23 @@ end
 ```
 
 To complete our example.  This is what our endwise rule might look like.  When the trigger is typed `def`, autopairs will add a corresponding `end`.  
-```lua
-lvim.builtin.autopairs.on_config_done = function(module)
+``` lua
+lvim.builtin.autopairs.on_config_done = function()
+  local autopairs = require('nvim-autopairs')
   local endwise = require('nvim-autopairs.ts-rule').endwise
-  module.add_rules(
+  autopairs.add_rules(
     {
     endwise('def', 'end',nil, nil)
     })
 end
 ```
-The `module` variable contains the result of `require("nvim-autopairs")`
 
 ## Configuring debug adapters
 Here is a sample configuration for setting up a debugger for cpp
 
 ``` lua
-lvim.builtin.dap.on_config_done = function(dap)
+lvim.builtin.dap.on_config_done = function()
+    local dap = require('dap')
     dap.adapters.lldb = {
       type = 'executable',
       command = '/usr/bin/lldb-vscode',
@@ -54,7 +55,7 @@ end
 
 If you don't want to see all the elements of the galaxyline, you can remove portions like so:
 
-```
+``` lua
 lvim.builtin.galaxyline.on_config_done = function()
 	local gls = require("galaxyline").section
 
