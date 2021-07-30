@@ -56,24 +56,21 @@ end
 If you don't want to see all the elements of the galaxyline, you can remove portions like so:
 
 ``` lua
-lvim.builtin.galaxyline.on_config_done = function()
-	local gls = require("galaxyline").section
+lvim.builtin.galaxyline.on_config_done = function(module)
+	local section = module.section
 
 	-- print the entire table
 	-- print(vim.inspect(gls.right))
-  -- type :messages to read the printed output
+	-- type :messages to read the printed output
 
 	-- print an element at a given index.  Lua table indexes start at 1
 	-- print(vim.inspect(gls.right[1]))
 
 	-- remove the sections you don't want.  The remove function takes an index.  Leaving off the index will remove the last item from the table.
-	table.remove(gls.right, 1)
-	table.remove(gls.right, 2)
-	table.remove(gls.right, 3)
-	table.remove(gls.right, 4)
-	table.remove(gls.right, 5)
-	table.remove(gls.right, 6)
-	table.remove(gls.right, 7)
+	table.remove(section.right, 1)
+	table.remove(section.right, 1)
+	table.remove(section.right, 1)
+	table.remove(section.right, 1)
 
 	-- This will remove the entire right side.  You can add in the sections you want
 	-- gls.right = {}
